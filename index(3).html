@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170914">
+<title>Para Ling ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#170914;--bg2:#260e1d;--wine:#6f2445;--pink:#f0a3bc;--light:#ffe2e9;--gold:#c9a477;--paper:#f8e9df;--ink:#50313b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--light);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
+button{font:inherit}
+#universe{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 20%,#482038 0%,transparent 50%),radial-gradient(ellipse at 10% 80%,#38142b 0%,transparent 45%),radial-gradient(ellipse at 90% 70%,#351326 0%,transparent 45%),var(--bg)}
+.ambient-glow{position:absolute;width:450px;height:450px;border-radius:50%;filter:blur(100px);opacity:.14;background:#e65d91;animation:glow 12s ease-in-out infinite alternate}
+.glow-one{top:5%;left:-200px}
+.glow-two{bottom:5%;right:-200px;background:#9e3b78;animation-delay:-5s}
+@keyframes glow{from{transform:translate(0,0) scale(.8)}to{transform:translate(100px,80px) scale(1.3)}}
+#particles{position:absolute;inset:0}
+.particle{position:absolute;border-radius:50%;background:#ffd3e1;box-shadow:0 0 10px #f49cbb;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.9;transform:scale(1.4)}}
+.floating{position:absolute;bottom:-60px;color:rgba(244,154,187,.25);animation:floatUp var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes floatUp{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}85%{opacity:.6}to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.hero{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 20px}
+.hero-overline{font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:7px;text-transform:uppercase;color:#d7a2b7;animation:fadeIn 2s both}
+.hero-title{font-family:'Great Vibes',cursive;font-size:clamp(75px,14vw,145px);font-weight:400;color:#ffe4ed;text-shadow:0 0 15px rgba(255,150,190,.5),0 0 55px rgba(229,91,151,.3);margin-top:20px;animation:titleAppear 2s cubic-bezier(.2,.8,.2,1) both}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(23px,4vw,34px);font-style:italic;color:#e6a8bd;letter-spacing:2px;margin-top:-5px;animation:fadeIn 3s both}
+.hero-ornament{width:min(280px,75vw);display:flex;align-items:center;gap:15px;margin:35px 0;color:var(--gold)}
+.hero-ornament::before,.hero-ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-ornament span{font-size:20px}
+.hero-description{font-size:21px;color:#d9b8c5;font-style:italic;line-height:1.7;animation:fadeIn 3.5s both}
+.main-heart{position:relative;width:115px;height:115px;display:grid;place-items:center;margin:25px 0;cursor:pointer;pointer-events:auto}
+.main-heart::before{content:"";position:absolute;inset:0;border:1px solid rgba(241,147,180,.45);border-radius:50%;animation:ring 3s ease-out infinite}
+.main-heart::after{content:"";position:absolute;inset:12px;border:1px solid rgba(241,147,180,.3);border-radius:50%;animation:ring 3s ease-out infinite 1.5s}
+.heart-symbol{font-size:58px;color:#fa9cba;text-shadow:0 0 25px #e75a91;animation:heartbeat 2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.17)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes ring{0%{transform:scale(.65);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.open-button{margin-top:35px;padding:15px 35px;border:1px solid rgba(239,170,193,.6);border-radius:40px;background:rgba(115,38,73,.25);color:#ffe1eb;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.4s;box-shadow:0 0 20px rgba(215,92,139,.08)}
+.open-button:hover{background:#9b416b;box-shadow:0 0 35px rgba(230,110,158,.4);transform:translateY(-4px)}
+.hero-hint{margin-top:17px;color:#a77a8e;font-size:14px;font-style:italic}
+@keyframes titleAppear{from{opacity:0;transform:translateY(40px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#letter-area{position:relative;z-index:2;padding:100px 18px 130px;display:none;animation:letterEntry 1.5s ease both}
+#letter-area.visible{display:block}
+@keyframes letterEntry{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
+.letter-shell{max-width:850px;margin:auto;position:relative;padding:9px;background:linear-gradient(135deg,#d9a1ae,#6d334a,#d9a1ae,#75405a);box-shadow:0 0 0 1px rgba(245,194,207,.25),0 30px 100px rgba(0,0,0,.5),0 0 55px rgba(190,75,125,.13)}
+.letter-inner{position:relative;background:radial-gradient(ellipse at 10% 10%,rgba(255,255,255,.55),transparent 55%),radial-gradient(ellipse at 90% 90%,rgba(208,151,143,.15),transparent 50%),#f6e8df;padding:clamp(30px,7vw,75px);color:var(--ink);overflow:hidden}
+.letter-inner::before{content:"";position:absolute;inset:13px;border:1px solid rgba(151,94,105,.35);pointer-events:none}
+.corner{position:absolute;color:#bd8794;font-size:33px;opacity:.65}
+.c1{top:12px;left:18px}.c2{top:12px;right:18px;transform:scaleX(-1)}.c3{bottom:12px;left:18px;transform:scaleY(-1)}.c4{bottom:12px;right:18px;transform:rotate(180deg)}
+.letter-header{text-align:center;margin-bottom:48px;position:relative}
+.letter-header .tiny{color:#b27886;font-size:22px;letter-spacing:12px}
+.letter-header h2{font-family:'Great Vibes',cursive;font-size:clamp(48px,8vw,72px);color:#74364c;font-weight:400;margin-top:12px}
+.letter-header p{font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#9c737b;margin-top:8px}
+.letter-header .line{width:120px;height:1px;margin:25px auto 0;background:linear-gradient(90deg,transparent,#b98981,transparent)}
+.letter-text{position:relative;font-size:clamp(19px,2.8vw,23px);line-height:1.85;text-align:justify}
+.letter-text p{margin-bottom:27px;text-indent:25px}
+.letter-text p:first-child:first-letter{float:left;font-family:'Great Vibes',cursive;font-size:75px;line-height:.8;color:#a65370;padding:10px 12px 0 0}
+.letter-text p:last-child{margin-bottom:0}
+.letter-end{text-align:center;margin-top:48px;color:#a66c7d;font-size:24px;letter-spacing:15px}
+.section-intro{max-width:850px;margin:130px auto 60px;text-align:center;position:relative}
+.section-intro .eyebrow{font-family:Montserrat,sans-serif;color:#d89ab0;font-size:9px;letter-spacing:6px;text-transform:uppercase}
+.section-intro h2{font-family:'Great Vibes',cursive;color:#ffe0e9;font-weight:400;font-size:clamp(55px,10vw,90px);margin-top:10px;text-shadow:0 0 30px rgba(238,130,173,.25)}
+.section-intro p{color:#c9a1b0;font-size:19px;font-style:italic;margin-top:8px}
+.section-line{width:180px;height:1px;margin:30px auto;background:linear-gradient(90deg,transparent,#d9a1b5,transparent)}
+.poems{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.poem-card{position:relative;padding:38px 23px;text-align:center;background:linear-gradient(145deg,rgba(117,43,78,.32),rgba(40,13,31,.7));border:1px solid rgba(225,153,181,.35);box-shadow:inset 0 0 45px rgba(203,91,140,.06),0 15px 40px rgba(0,0,0,.2);transition:.5s;overflow:hidden}
+.poem-card::before{content:"✧";position:absolute;top:10px;left:15px;color:#d49ab0;font-size:20px}
+.poem-card::after{content:"✧";position:absolute;bottom:10px;right:15px;color:#d49ab0;font-size:20px}
+.poem-card:hover{transform:translateY(-8px);border-color:#e8a4bd;box-shadow:0 15px 55px rgba(221,98,153,.13)}
+.poem-card.wide{grid-column:1/-1}
+.poem-label{font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:4px;color:#d79bb1;text-transform:uppercase}
+.poem-decoration{font-size:26px;color:#f1a4c0;margin:20px 0}
+.poem-card p{font-size:clamp(19px,2.5vw,23px);line-height:1.85;color:#f3dbe4;font-style:italic}
+.poem-card .poem-final{color:#f5abc5}
+.closing{position:relative;z-index:2;text-align:center;padding:130px 20px 150px;overflow:hidden}
+.closing::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#9c315f;filter:blur(120px);opacity:.16;left:50%;top:50%;transform:translate(-50%,-50%)}
+.closing-heart{display:block;font-size:95px;color:#ff9fbc;text-shadow:0 0 25px #d94f8c,0 0 65px rgba(232,83,145,.4);animation:heartbeat 2s infinite;position:relative}
+.closing h2{position:relative;font-family:'Great Vibes',cursive;font-size:clamp(55px,10vw,100px);font-weight:400;line-height:1.2;color:#ffe2eb;text-shadow:0 0 35px rgba(243,138,178,.3);margin-top:35px}
+.closing-subtitle{position:relative;font-size:21px;font-style:italic;color:#d8a4b7;margin-top:20px}
+.closing-ornament{position:relative;color:var(--gold);font-size:25px;letter-spacing:14px;margin-top:45px}
+.signature{position:relative;font-family:'Great Vibes',cursive;font-size:46px;color:#e6a5bd;margin-top:30px}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+footer{position:relative;z-index:2;text-align:center;padding:25px 15px 45px;border-top:1px solid rgba(226,157,184,.13);color:#a77b91}
+footer p{font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase}
+footer span{display:block;font-size:22px;color:#d88da9;margin-bottom:15px}
+.top-button{position:fixed;bottom:22px;right:22px;z-index:10;width:42px;height:42px;border-radius:50%;border:1px solid rgba(235,162,190,.4);color:#ffe0e9;background:rgba(72,23,48,.85);cursor:pointer;opacity:0;pointer-events:none;transition:.4s}
+.top-button.visible{opacity:1;pointer-events:auto}
+.top-button:hover{background:#8d3b60}
+@media(max-width:650px){.poems{grid-template-columns:1fr}.poem-card.wide{grid-column:auto}.letter-text{text-align:left}.letter-inner{padding:40px 28px}.section-intro{margin-top:100px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="universe">
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+    <div id="particles"></div>
+</div>
+
+<section class="hero" id="home">
+    <div class="hero-overline">Una pequeña eternidad escrita en palabras</div>
+    <h1 class="hero-title">Para Ling</h1>
+    <div class="hero-subtitle">Con todo mi amor</div>
+    <div class="hero-ornament"><span>♡</span></div>
+    <div class="main-heart"><div class="heart-symbol">♥</div></div>
+    <p class="hero-description">
+        Hay cosas que no quiero que el tiempo se lleve.<br>
+        Esta es una de ellas.
+    </p>
+    <button class="open-button" id="openLetter">Abrir mi carta &nbsp; ♡</button>
+    <div class="hero-hint">He escrito algo para ti...</div>
+</section>
+
+<main id="letter-area">
+    <article class="letter-shell reveal">
+        <div class="letter-inner">
+            <span class="corner c1">❧</span>
+            <span class="corner c2">❧</span>
+            <span class="corner c3">❧</span>
+            <span class="corner c4">❧</span>
+            <header class="letter-header">
+                <div class="tiny">✧ ♡ ✧</div>
+                <h2>Mi querida Ling</h2>
+                <p>Unas palabras que nacen del corazón</p>
+                <div class="line"></div>
+            </header>
+            <div class="letter-text">
+                <p>Ya no sé ni qué decir de ti. Eres hermosa. Aunque no lo parezca, lo que más me gusta físicamente de cualquier persona son los ojos, y repito que amo los tuyos, pero eso te lo digo siempre, así que hablaré de tu estilo.</p>
+                <p>Amo tu estilo. Me gusta que no vistas como todos los demás. Tu pendiente en forma de punta es el que más me gusta, ese que tiene dentro unos huecos similares a los giros de un tornillo o una tuerca. Y qué lindos son tus gatos, son preciosos y, aunque ya me contaste que no los tienes a todos en casa, me encantaría estar con tus gatetes.</p>
+                <p>En cuanto al dibujo, ni hablo. Es un dibujo que parece hecho por un artista de renombre y que, sinceramente, me encanta (por ello quiero un dibujo tuyo, jeje). Y tus cartas son preciosas; cuando escribes en papel me parece muy, muy bonito todo lo que creas.</p>
+                <p>De tu cuerpo es que, si me pongo a hablar, me voy a poner mal. Pero te queda precioso el negro, como el de tu top. Me encanta tu cuerpo, amor, y quiero tenerte en mis brazos, darte todo mi cariño y disfrutar de cada momento contigo. No sé cómo puedes dudar de tu hermosura si de pies a cabeza eres preciosa. Ojalá estar juntos en el sofá, abrazaditos y pudiendo darte todo mi amor.</p>
+                <p>Y eso, nada más. Mándame fotos, vídeos y cualquier cosita. Querría escuchar tu voz por primera vez, aunque seguro que me encanta, como todo lo demás, jeje. Te amo mucho, Ling. Solo con tus mensajes ya me haces feliz y, a la vez, consigues ponerme un poquito nervioso, porque quiero hacerte sentir bien y que disfrutes de todo lo que compartimos. Espero que te guste esta carta tanto como me gustas tú.</p>
+            </div>
+            <div class="letter-end">♡ ✧ ♡</div>
+        </div>
+    </article>
+
+    <section class="section-intro reveal">
+        <div class="eyebrow">Lo que las palabras no alcanzan</div>
+        <h2>Un poquito de poesía</h2>
+        <div class="section-line"></div>
+        <p>Porque hay sentimientos que merecen convertirse en versos.</p>
+    </section>
+
+    <section class="poems">
+        <article class="poem-card reveal">
+            <div class="poem-label">I · Tu esencia</div>
+            <div class="poem-decoration">♡</div>
+            <p>
+                Eres felicidad, luz, intensidad,<br>
+                tu pelo naranja que salta a la vista,<br>
+                y tu belleza hace que mi corazón insista,<br>
+                pues te querré sin importar nuestra edad.<br>
+                <span class="poem-final">Ya sean 17, 20 años o toda la eternidad.</span>
+            </p>
+        </article>
+        <article class="poem-card reveal">
+            <div class="poem-label">II · Donde tú estés</div>
+            <div class="poem-decoration">♡</div>
+            <p>
+                Sea Argentina, España o donde sea, yo voy,<br>
+                pues hacia donde tú estés me moveré.<br>
+                Porque sin tu presencia, perdido estaré,<br>
+                pese a que todo esto para mí sea nuevo.<br>
+                Que te amo te lo repito, te lo reitero,<br>
+                que sin ti, persona no soy.<br>
+                <span class="poem-final">Y si apareces, allí estaré, pues donde tú estés, yo estoy.</span>
+            </p>
+        </article>
+        <article class="poem-card wide reveal">
+            <div class="poem-label">III · Para el futuro</div>
+            <div class="poem-decoration">♡</div>
+            <p>
+                Y cuando veas en el futuro esta carta,<br>
+                recuerda que estoy enamorado de ti desde hoy,<br>
+                recuerda que quiero que nuestra relación deje huella<br>
+                y que lo que sentimos perdure en el tiempo.
+            </p>
+        </article>
+    </section>
+</main>
+
+<section class="closing reveal" id="closing">
+    <span class="closing-heart">♥</span>
+    <h2>Te amo, mi amor,<br>y me encantas.</h2>
+    <p class="closing-subtitle">
+        Que estas palabras sigan siendo tuyas<br>
+        cada vez que vuelvas a leerlas.
+    </p>
+    <div class="closing-ornament">✧ ♡ ✧</div>
+    <div class="signature">Para Ling, siempre.</div>
+</section>
+
+<footer>
+    <span>♡</span>
+    <p>Una carta · Un sentimiento · Un recuerdo</p>
+</footer>
+
+<button class="top-button" id="topButton" aria-label="Volver arriba">↑</button>
+
+<script>
+const particles = document.getElementById('particles');
+
+for (let i = 0; i < 95; i++) {
+    const star = document.createElement('span');
+    star.className = 'particle';
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (2 + Math.random() * 5) + 's');
+    star.style.setProperty('--delay', (-Math.random() * 6) + 's');
+    particles.appendChild(star);
+}
+
+for (let i = 0; i < 18; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'floating';
+    heart.textContent = Math.random() > .5 ? '♡' : '♥';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (12 + Math.random() * 20) + 'px';
+    heart.style.setProperty('--duration', (12 + Math.random() * 16) + 's');
+    heart.style.setProperty('--delay', (-Math.random() * 20) + 's');
+    particles.appendChild(heart);
+}
+
+const openButton = document.getElementById('openLetter');
+const letterArea = document.getElementById('letter-area');
+
+openButton.addEventListener('click', () => {
+    letterArea.classList.add('visible');
+    setTimeout(() => {
+        letterArea.scrollIntoView({behavior:'smooth',block:'start'});
+    }, 100);
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+const topButton = document.getElementById('topButton');
+
+window.addEventListener('scroll', () => {
+    topButton.classList.toggle('visible', window.scrollY > 500);
+});
+
+topButton.addEventListener('click', () => {
+    window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.querySelector('.main-heart').addEventListener('click', function() {
+    const rect = this.getBoundingClientRect();
+
+    for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('span');
+        heart.textContent = '♥';
+        heart.style.position = 'fixed';
+        heart.style.left = (rect.left + rect.width / 2) + 'px';
+        heart.style.top = (rect.top + rect.height / 2) + 'px';
+        heart.style.color = '#ff9dbb';
+        heart.style.fontSize = '18px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '100';
+        document.body.appendChild(heart);
+
+        const angle = Math.PI * 2 * i / 12;
+        const distance = 90 + Math.random() * 60;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        const animation = heart.animate([
+            {transform:'translate(0,0) scale(.5)',opacity:1},
+            {transform:`translate(${x}px,${y}px) scale(1.3)`,opacity:0}
+        ], {duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'});
+
+        animation.onfinish = () => heart.remove();
+    }
+});
+</script>
+</body>
+</html>
